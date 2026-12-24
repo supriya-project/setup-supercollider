@@ -1,0 +1,13 @@
+diff --git a/lang/CMakeLists.txt b/lang/CMakeLists.txt
+index d5284ff245..853c7b8593 100644
+--- a/lang/CMakeLists.txt
++++ b/lang/CMakeLists.txt
+@@ -529,8 +529,6 @@ elseif(WIN32)
+                 \"\"
+                 \"${SC_WIN_DLL_DIRS}\" )
+             "
+-            COMMENT "Looking for libraries..."
+-            VERBATIM
+         )
+     endif(NOT SC_IDE)
+ 

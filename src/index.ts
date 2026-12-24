@@ -1,3 +1,4 @@
+import path from "node:path";
 import * as cache from "@actions/cache";
 import * as core from "@actions/core";
 import * as exec from "@actions/exec";
@@ -5,6 +6,7 @@ import * as io from "@actions/io";
 
 const REPO_DIR = "/tmp/supercollider";
 const BUILD_DIR = `${REPO_DIR}/build`;
+const PATCH_PATH = path.join(__dirname, "..", "patches", "supercollider.patch");
 
 async function restoreVcpkgCache(): Promise<void> {
   const now = new Date();
@@ -47,6 +49,10 @@ async function cloneSuperCollider(): Promise<void> {
     origin,
     REPO_DIR,
   ]);
+}
+
+async function patchSuperCollider(): Promise<void> {
+  await exec.exec("git", ["apply", PATCH_PATH], { cwd: REPO_DIR });
 }
 
 async function installDependencies(): Promise<void> {
@@ -206,6 +212,7 @@ async function setOutputs(): Promise<void> {
 async function run(): Promise<void> {
   await restoreCache();
   await core.group("Cloning SuperCollider", cloneSuperCollider);
+  await core.group("Patching SuperCollider", patchSuperCollider);
   await core.group("Installing dependencies", installDependencies);
   await core.group("Configuring SuperCollider", configureSuperCollider);
   await core.group("Building SuperCollider", buildSuperCollider);

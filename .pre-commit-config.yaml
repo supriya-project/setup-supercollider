@@ -4,13 +4,14 @@ repos:
     hooks:
       - id: end-of-file-fixer
       - id: trailing-whitespace
+        exclude: ^patches/supercollider\.patch$
       - id: check-yaml
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.32.0 # Zizmor version.
+    rev: v1.33.1 # Zizmor version.
     hooks:
       - id: zizmor
         args: [--no-progress, --fix]
   - repo: https://github.com/biomejs/pre-commit
-    rev: v2.6.6 # Biome version.
+    rev: v2.6.12 # Biome version.
     hooks:
       - id: biome-check
